@@ -11,7 +11,7 @@
 
 ## Why It Exists
 
-Most word-counter extensions only measure one highlighted snippet and forget it immediately. **Daily Reading Counter** was built for people who read articles, docs, and essays all day and want a quiet, honest total of what they actually finished—accumulated per page, ranked from most-read to least-read, and kept completely offline.
+Most word-counter extensions only measure one highlighted snippet and forget it immediately. **Daily Reading Counter** was built for people who read articles, docs, and essays all day and want a quiet, honest total of what they actually finished — accumulated per page, ranked from most-read to least-read, and kept completely offline.
 
 ---
 
@@ -40,41 +40,24 @@ Most word-counter extensions only measure one highlighted snippet and forget it 
 
 - **2-Click Logging:** Highlight text -> right-click **Log Read Text**, or open the popup and click **Log**. An unobtrusive on-page toast confirms what was added and disappears automatically.
 - **Same-Page Accumulation:** Log multiple sections from a long article and they merge under one ranked entry instead of creating duplicates.
-- **Chars, Multilingual Words & Pages:** Tracks characters (`With spaces` / `No spaces`), accurate word counts across European and CJK scripts (Japanese, Chinese, Korean via `Intl.Segmenter`), and equivalent reading pages.
-- **Custom Day Rollover:** Set when your "new day" begins (e.g., `4:00 AM`) so late-night reading stays on today's total.
-- **Configurable Page Length:** Set how many characters count as 1 page (defaults to `1,500`).
-- **Live Toolbar Badge & History:** Compact badge count (`4.2k`) on the toolbar icon, past-day navigation, **Undo**, single-site delete, **Copy summary**, and **Export CSV**.
+- **Chars, Multilingual Words & Pages:** Tracks characters with or without spaces, accurate word counts across European, Japanese, Chinese, and Korean scripts, and equivalent reading pages.
+- **Custom Day Rollover:** Set when your new day begins, such as 4:00 AM, so late-night reading stays on today's total.
+- **Configurable Page Length:** Set how many characters count as 1 page, defaulting to 1,500.
+- **Live Toolbar Badge & History:** Compact count on the toolbar icon, past-day navigation, **Undo**, single-site delete, **Copy summary**, and **Export CSV**.
 - **Light & Dark Themes:** One-click sun/moon toggle in the popup header.
 
 ---
 
-## Install (30 Seconds)
+## Install
 
-1. Clone or download this repository.
-2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`).
+1. Download the `.zip` file from the [Latest Release](https://github.com/kuronekozero/daily-reading-counter/releases/latest) page and extract it.
+2. Open `chrome://extensions` in your Chromium browser.
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the [`extension/`](./extension) folder.
-
-Pin **Daily Reading Counter** to your toolbar to keep your live daily count visible.
+4. Click **Load unpacked** and select the extracted folder.
+5. Pin **Daily Reading Counter** to your toolbar to keep your daily count visible.
 
 ---
 
 ## Privacy
 
-`100% offline.` Zero accounts, zero telemetry, zero external requests. All reading logs and settings stay locally in `chrome.storage.local`.
-
----
-
-## Repository Structure
-
-```text
-├── extension/            # Ready-to-load Manifest V3 extension
-│   ├── manifest.json
-│   ├── background.js
-│   ├── popup.html / .css / .js
-│   ├── shared/tracker.js # Counting, CJK segmentation & day-rollover logic
-│   └── icons/
-├── docs/screenshots/     # Addon preview screenshots
-├── tests/                # Unit tests (node:test)
-└── src/                  # Interactive web preview & sandbox
-```
+`100% offline.` Zero accounts, zero telemetry, zero external requests. All reading logs and settings stay locally in browser storage.
