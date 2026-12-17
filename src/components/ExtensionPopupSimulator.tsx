@@ -290,13 +290,13 @@ export const ExtensionPopupSimulator: React.FC<ExtensionPopupSimulatorProps> = (
                 Project Repository
               </span>
               <a
-                href="https://github.com/your-username/daily-reading-counter"
+                href="https://github.com/kuronekozero/daily-reading-counter"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline underline-offset-2 break-all"
                 data-testid="settings-github-link"
               >
-                <span>github.com/your-username/daily-reading-counter</span>
+                <span>github.com/kuronekozero/daily-reading-counter</span>
                 <ExternalLink className="w-3 h-3 shrink-0" />
               </a>
               <p
