@@ -1,0 +1,6 @@
+{
+  "name": "ReadCount — Daily Reading Character Tracker",
+  "description": "Offline Manifest V3 Chromium extension and interactive simulator to log highlighted text and track daily reading character counts per page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

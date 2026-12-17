@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Reading Counter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <img src="icons/icon32.png" alt="" width="18" height="18" class="brand-icon" />
+          <span class="brand-name">Daily Reading Counter</span>
+        </div>
+
+        <div class="topbar-controls">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="icon-btn"
+            aria-label="Switch to dark mode"
+            title="Toggle light/dark mode"
+          >
+            <svg id="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <button
+            type="button"
+            id="settings-toggle-btn"
+            class="icon-btn"
+            aria-label="Open settings"
+            aria-expanded="false"
+            title="Settings"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <div class="segmented" role="group" aria-label="Character counting mode">
+            <button type="button" id="mode-with-spaces" class="seg-btn is-active" data-mode="with">
+              With spaces
+            </button>
+            <button type="button" id="mode-no-spaces" class="seg-btn" data-mode="without">
+              No spaces
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Stats View -->
+      <div id="main-view" class="view-stack">
+        <section id="selection-banner" class="selection-banner" hidden>
+          <div class="selection-meta">
+            <span class="selection-label">Highlighted on active tab</span>
+            <span id="selection-preview" class="selection-preview"></span>
+          </div>
+          <button type="button" id="log-selection-btn" class="primary-btn">
+            Log Selection
+          </button>
+        </section>
+
+        <section class="summary-block" aria-label="Daily reading summary">
+          <div class="date-nav">
+            <button type="button" id="prev-day-btn" class="icon-btn" aria-label="Previous day" title="Previous day">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span id="date-label" class="date-label">Today</span>
+            <button type="button" id="next-day-btn" class="icon-btn" aria-label="Next day" title="Next day" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="hero-row">
+            <div class="hero-stat">
+              <div class="hero-metrics">
+                <div class="metric-primary">
+                  <span id="total-chars" class="hero-number">0</span>
+                  <span class="metric-unit">chars</span>
+                </div>
+                <span class="metric-divider" aria-hidden="true">·</span>
+                <div class="metric-primary">
+                  <span id="total-words" class="hero-words">0</span>
+                  <span class="metric-unit">words</span>
+                </div>
+              </div>
+              <span class="hero-caption">
+                <span id="total-read-pages">0 pages</span>
+                (<span id="chars-per-page-hint">1,500</span> ch/pg) · <span id="total-sites">0 sites</span>
+              </span>
+            </div>
+
+            <button type="button" id="undo-btn" class="undo-btn" disabled title="Revert last logged selection">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+              <span id="undo-label">Undo</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="pages-section" aria-label="Sites read">
+          <div class="section-head">
+            <h2 class="section-title">Pages Read Today</h2>
+            <span id="sort-hint" class="section-meta">Highest first</span>
+          </div>
+
+          <ul id="pages-list" class="pages-list"></ul>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">No reading logged for <span id="empty-day-name">today</span></p>
+            <p class="empty-copy">
+              Highlight text on any webpage, then right-click <strong>Log Read Text</strong> or open this popup to log it.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Settings View -->
+      <section id="settings-view" class="settings-view" aria-label="Extension settings" hidden>
+        <div class="settings-header">
+          <h2 class="settings-title">Settings</h2>
+          <button type="button" id="settings-done-btn" class="ghost-btn">Done</button>
+        </div>
+
+        <div class="setting-group">
+          <label for="day-start-select" class="setting-label">New day starts at</label>
+          <select id="day-start-select" class="setting-input"></select>
+          <p id="day-start-help" class="setting-help"></p>
+        </div>
+
+        <div class="setting-group">
+          <label for="chars-per-page-input" class="setting-label">Characters per 1 page</label>
+          <div class="setting-row">
+            <input
+              id="chars-per-page-input"
+              type="number"
+              min="50"
+              max="100000"
+              step="50"
+              class="setting-input"
+            />
+            <button type="button" id="reset-cpp-btn" class="ghost-btn">Default (1,500)</button>
+          </div>
+          <p class="setting-help">
+            Controls how total characters convert into reading pages.
+          </p>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">Appearance</span>
+          <div class="segmented" role="group" aria-label="Theme preference">
+            <button type="button" id="setting-theme-light" class="seg-btn">Light</button>
+            <button type="button" id="setting-theme-dark" class="seg-btn">Dark</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">Project Repository</span>
+          <a
+            href="https://github.com/your-username/daily-reading-counter"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="setting-link"
+          >
+            github.com/your-username/daily-reading-counter
+          </a>
+          <p class="setting-meta">Extension version: v1.0.0</p>
+        </div>
+      </section>
+
+      <footer class="footer-bar">
+        <div class="footer-actions">
+          <button type="button" id="copy-summary-btn" class="ghost-btn">
+            Copy summary
+          </button>
+          <button type="button" id="export-csv-btn" class="ghost-btn">
+            Export CSV
+          </button>
+        </div>
+        <span class="footer-note">Offline · Local storage</span>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
